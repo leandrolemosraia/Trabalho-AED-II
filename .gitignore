@@ -1,0 +1,12 @@
+# Pastas de compilação do Code::Blocks
+bin/
+obj/
+
+# Arquivos temporários da IDE Code::Blocks
+*.layout
+*.depend
+
+# Arquivos de compilação e executáveis em C (caso gerados fora das pastas acima)
+*.o
+*.exe
+*.out
