@@ -2,7 +2,7 @@
 #include <string.h>
 #include <ctype.h>
 
-int palavrasInseridas = -1;
+int palavrasInseridas = 0;
 
 NoTrie* criarNoTrie() {
     NoTrie *no = (NoTrie *)malloc(sizeof(NoTrie));
@@ -31,7 +31,7 @@ void inserirPalavra(NoTrie* raiz, const char* palavra) {
     }
     if (atual != raiz) {
         palavrasInseridas++;
-        printf("\rTOTAL DE CARROS INSERIDOS: %d", palavrasInseridas);
+        printf("\rTOTAL DE PALAVRAS CHAVES INSERIDAS: %d", palavrasInseridas);
         atual->ehFimDePalavra = 1;
     }
 }
