@@ -18,3 +18,6 @@ void sugerirAutocomplete(NoTrie* noPrefixo, char* buffer, int nivel, int* contad
 void carregarPasta(NoTrie *raiz, const char *caminhoPasta);
 void processarArquivo(NoTrie *raiz, const char *caminhoArquivo);
 void paraMinusculo(char *str);
+void registrarPalavraNoDocumento(NoTrie* raiz, const char* palavra, const char* nomeDoc);
+void indexarArquivoDocumento(NoTrie *raiz, const char *caminhoArquivo, const char *nomeArquivo);
+void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs);

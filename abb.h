@@ -2,10 +2,16 @@
 #include<stdlib.h>
 #include <dirent.h>
 
+typedef struct NoABB {
+    char nomeDoc[100];
+    int frequencia;
+    struct NoABB *esq;
+    struct NoABB *dir;
+} NoABB;
 
-
-NoABB* inserirDocumento(NoABB* raiz, int doc_id);
-NoABB* buscarDocumento(NoABB* raiz, int doc_id);
+NoABB* criarNoABB(NoABB* raiz, const char* nomeDoc);
+NoABB* inserirDocumento(NoABB* raiz, const char* nomeDoc);
+NoABB* buscarDocumento(NoABB* raiz, const char* nomeDoc);
 void imprimirDocumentos(NoABB* raiz);
 int alturaABB(NoABB* raiz);
 int contarNos(NoABB* raiz);

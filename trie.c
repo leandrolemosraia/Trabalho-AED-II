@@ -1,4 +1,5 @@
 #include "trie.h"
+#include "abb.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -10,8 +11,10 @@ NoTrie* criarNoTrie() {
         return NULL;
     }
     no->ehFimDePalavra = 0;
+    no->docs = NULL;
     for (int i = 0; i < 26; i++) {
         no->filhos[i] = NULL;
+
     }
     return no;
 }
@@ -62,7 +65,9 @@ void liberarTrie(NoTrie *no) {
 }
 
 void sugerirAutocomplete(NoTrie* noPrefixo, char* buffer, int nivel, int* contador) {
-    if (noPrefixo == NULL) return;
+    if (noPrefixo == NULL || (contador != NULL && *contador >= 10)) {
+        return;
+    }
 
     if (noPrefixo->ehFimDePalavra) {
         buffer[nivel] = '\0';
@@ -128,6 +133,59 @@ void carregarPasta(NoTrie *raiz, const char *caminhoPasta) {
         if (strstr(entrada->d_name, ".csv") != NULL || strstr(entrada->d_name, ".txt") != NULL) {
             snprintf(caminhoCompleto, sizeof(caminhoCompleto), "%s/%s", caminhoPasta, entrada->d_name);
             processarArquivo(raiz, caminhoCompleto);
+        }
+
+    }
+
+    closedir(dir);
+}
+void registrarPalavraNoDocumento(NoTrie* raiz, const char* palavra, const char* nomeDoc) {
+    NoTrie* noPalavra = buscarPrefixo(raiz, palavra);
+
+    // Só insere na ABB se a palavra existir na Trie e for fim de palavra
+    if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
+        noPalavra->docs = inserirDocumento(noPalavra->docs, nomeDoc);
+    }
+}
+void indexarArquivoDocumento(NoTrie *raiz, const char *caminhoArquivo, const char *nomeArquivo) {
+    FILE *arquivo = fopen(caminhoArquivo, "r");
+    if (arquivo == NULL) return;
+
+    char linha[1024];
+    const char *delimitadores = " \t\n\r,.;:!?\"'()[]{}";
+
+    while (fgets(linha, sizeof(linha), arquivo) != NULL) {
+        char *palavra = strtok(linha, delimitadores);
+        while (palavra != NULL) {
+            paraMinusculo(palavra);
+            if (strlen(palavra) > 1) {
+                registrarPalavraNoDocumento(raiz, palavra, nomeArquivo);
+            }
+            palavra = strtok(NULL, delimitadores);
+        }
+    }
+    fclose(arquivo);
+}
+void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs) {
+    DIR *dir = opendir(caminhoPastaDocs);
+    if (dir == NULL) {
+        printf("Nao foi possivel abrir a pasta de documentos: %s\n", caminhoPastaDocs);
+        return;
+    }
+
+    struct dirent *entrada;
+    char caminhoCompleto[512];
+
+    while ((entrada = readdir(dir)) != NULL) {
+        if (strcmp(entrada->d_name, ".") == 0 || strcmp(entrada->d_name, "..") == 0) {
+            continue;
+        }
+
+        if (strstr(entrada->d_name, ".csv") != NULL || strstr(entrada->d_name, ".txt") != NULL) {
+            snprintf(caminhoCompleto, sizeof(caminhoCompleto), "%s/%s", caminhoPastaDocs, entrada->d_name);
+
+            // Passa entrada->d_name (o nome do arquivo) direto para a ABB
+            indexarArquivoDocumento(raiz, caminhoCompleto, entrada->d_name);
         }
     }
 

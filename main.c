@@ -8,8 +8,8 @@ int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
     //Aqui coloque o destino que vai estar a pasta 'Palavra Chaves'
-    carregarPasta(raiz, "f:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/PalavrasChaves");
-
+    carregarPasta(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/PalavrasChaves");
+    carregarPastaDocumentos(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/DocPalavras");
     char prefixo[100];
     int escolha;
     printf("\n====================================\n");
@@ -38,6 +38,26 @@ int main() {
             strcpy(buffer, prefixo);
             int contador = 0;
             sugerirAutocomplete(no, buffer, strlen(prefixo), &contador);
+
+            char palavraEscolhida[100];
+            printf("\nDigite a palavra da lista acima (ou 0 para voltar): ");
+            scanf("%99s", palavraEscolhida);
+
+            if (strcmp(palavraEscolhida, "0") != 0) {
+                for (int i = 0; palavraEscolhida[i]; i++) {
+                    palavraEscolhida[i] = tolower((unsigned char)palavraEscolhida[i]);
+                }
+
+                NoTrie *noPalavra = buscarPrefixo(raiz, palavraEscolhida);
+
+                if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
+                    printf("\n=== Documentos encontrados (%d) ===\n", contarNos(noPalavra->docs));
+                    imprimirABB(noPalavra->docs);
+                    printf("\n");
+                } else {
+                    printf("Palavra nao encontrada na lista.\n");
+                }
+            }
         }
         else
         {
