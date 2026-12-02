@@ -7,9 +7,10 @@
 int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
+    const char *caminhoDocs = "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/DocPalavras";
     //Aqui coloque o destino que vai estar a pasta 'Palavra Chaves'
     carregarPasta(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/PalavrasChaves");
-    carregarPastaDocumentos(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/DocPalavras");
+    carregarPastaDocumentos(raiz, caminhoDocs);
     char prefixo[100];
     int escolha;
     printf("\n====================================\n");
@@ -52,10 +53,15 @@ int main() {
 
                 if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
                     printf("\n=== Documentos encontrados (%d) ===\n", contarNos(noPalavra->docs));
-                    imprimirABB(noPalavra->docs);
-                    printf("\n");
-                } else {
-                    printf("Palavra nao encontrada na lista.\n");
+
+                    int contadorFrases = 0;
+                    imprimirABB(noPalavra->docs, caminhoDocs, palavraEscolhida, &contadorFrases);
+
+                    if (contadorFrases == 0)
+                    {
+                        printf("Nenhuma frase exibida (verifique se a palavra esta na ABB).\n");
+                    }
+                printf("\n");
                 }
             }
         }
@@ -64,6 +70,7 @@ int main() {
             printf("Nenhum termo encontrado.\n");
             if(strcmp(prefixo, "1") == 0){
                 liberarTrie(raiz);
+
                 printf("\nSAINDO...\n");
                 return 0;
             }

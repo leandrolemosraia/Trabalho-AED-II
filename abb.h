@@ -15,3 +15,4 @@ NoABB* buscarDocumento(NoABB* raiz, const char* nomeDoc);
 void imprimirDocumentos(NoABB* raiz);
 int alturaABB(NoABB* raiz);
 int contarNos(NoABB* raiz);
+void imprimirABB(NoABB* raiz, const char* caminhoPasta, const char* palavra, int* contador);

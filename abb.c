@@ -17,7 +17,6 @@ NoABB* criarNoABB(NoABB* raiz, const char* nomeDoc) {
 }
 
 
-// Insere o doc_id na ABB ou incrementa a frequência se ele já existir
 NoABB* inserirDocumento(NoABB* raiz, const char* nomeDoc) {
     if (raiz == NULL) {
         return criarNoABB(raiz, nomeDoc);
@@ -30,7 +29,7 @@ NoABB* inserirDocumento(NoABB* raiz, const char* nomeDoc) {
     } else if (cmp > 0) {
         raiz->dir = inserirDocumento(raiz->dir, nomeDoc);
     } else {
-        raiz->frequencia++; // Mesmo arquivo: aumenta a frequência
+        raiz->frequencia++;
     }
 
     return raiz;
@@ -72,12 +71,13 @@ void exibirFrasesDoArquivo(const char* caminhoPasta, const char* nomeDoc, const 
     char linha[1024];
     char linhaMinuscula[1024];
 
+
     while (fgets(linha, sizeof(linha), arquivo) != NULL && *contador < 10) {
-        // Copia a linha e converte para minúsculo para comparar sem erro de maiúscula/minúscula
+
         strcpy(linhaMinuscula, linha);
         paraMinusculo(linhaMinuscula);
 
-        // Usa strstr para verificar se a palavra está dentro da frase
+
         if (strstr(linhaMinuscula, palavra) != NULL) {
             printf("\n[Arquivo: %s]\n>> %s", nomeDoc, linha);
             (*contador)++;
