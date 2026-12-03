@@ -142,7 +142,7 @@ void carregarPasta(NoTrie *raiz, const char *caminhoPasta) {
 void registrarPalavraNoDocumento(NoTrie* raiz, const char* palavra, const char* nomeDoc) {
     NoTrie* noPalavra = buscarPrefixo(raiz, palavra);
 
-    // S� insere na ABB se a palavra existir na Trie e for fim de palavra
+    // S� insere na ABB se a palavra existir na Trie e for fim de palavra
     if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
         noPalavra->docs = inserirDocumento(noPalavra->docs, nomeDoc);
     }
@@ -190,4 +190,38 @@ void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs) {
     }
 
     closedir(dir);
+}
+
+// Função auxiliar para percorrer a ABB (em ordem) e imprimir até 10 carros
+void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
+    if (raizABB == NULL || *contador >= 10) {
+        return;
+    }
+    
+    listarPrimeiros10Docs(raizABB->esquerda, contador);
+    
+    if (*contador < 10) {
+        // Assumindo que o campo na sua struct NoABB se chama 'nomeDoc'
+        printf("%d. Carro/Arquivo: %s\n", (*contador) + 1, raizABB->nomeDoc); 
+        (*contador)++;
+    }
+    
+    listarPrimeiros10Docs(raizABB->direita, contador);
+}
+
+// Função principal de pesquisa
+void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave) {
+    char termo[100];
+    strcpy(termo, palavraChave);
+    paraMinusculo(termo);
+
+    NoTrie *resultado = buscarPrefixo(raiz, termo);
+
+    if (resultado != NULL && resultado->ehFimDePalavra == 1 && resultado->docs != NULL) {
+        printf("\n=== Top 10 carros relacionados a '%s' ===\n", termo);
+        int contador = 0;
+        listarPrimeiros10Docs(resultado->docs, &contador);
+    } else {
+        printf("\nNenhum carro encontrado para a palavra-chave '%s'.\n", termo);
+    }
 }
