@@ -26,14 +26,13 @@ carregarPastaDocumentos(raiz, caminhoDocs);
 
     do
     {
-         printf("\n\n||DIGITE 1 PARA SAIR||\nDigite o prefixo para pesquisa: ");
+        printf("\n\n\n||DIGITE 1 PARA SAIR||\nDigite o prefixo para pesquisa: ");
         scanf("%99s", prefixo);
-    
-        if (strcmp(prefixo, "1") == 0) {
+        if(strcmp(prefixo, "1") == 0){
             liberarTrie(raiz);
             printf("\nSAINDO...\n");
-            break;
-        }
+            return 0;
+            }
 
         for (int i = 0; prefixo[i]; i++) {
             prefixo[i] = tolower((unsigned char)prefixo[i]);
@@ -50,9 +49,8 @@ carregarPastaDocumentos(raiz, caminhoDocs);
             printf("\nDigite a palavra da lista acima (ou 0 para voltar): ");
             scanf("%99s", palavraEscolhida);
 
-            if (strcmp(palavraEscolhida, "0") != 0) {
-                 buscarCarrosPorPalavraChave(raiz, palavraEscolhida);
-                }
+                if (strcmp(palavraEscolhida, "0") != 0) {
+                buscarCarrosPorPalavraChave(raiz, palavraEscolhida);
 
                 NoTrie *noPalavra = buscarPrefixo(raiz, palavraEscolhida);
 
@@ -62,25 +60,22 @@ carregarPastaDocumentos(raiz, caminhoDocs);
                     int contadorFrases = 0;
                     imprimirABB(noPalavra->docs, caminhoDocs, palavraEscolhida, &contadorFrases);
 
-                    if (contadorFrases == 0)
-                    {
+                    if (contadorFrases == 0) {
                         printf("Nenhuma frase exibida (verifique se a palavra esta na ABB).\n");
                     }
-                printf("\n");
+                    printf("\n");
                 }
-            
-        }
-        else{
+            }
+        } // <--- Deixe APENAS esta chave fechando o 'if (no != NULL)'
+        else {
             printf("Nenhum termo encontrado.\n");
-            if(strcmp(prefixo, "1") == 0){
+            if (strcmp(prefixo, "1") == 0) {
                 liberarTrie(raiz);
-
                 printf("\nSAINDO...\n");
                 return 0;
             }
         }
-    } while(contadorMenu != 1);
+    } while (contadorMenu != 1);
 
     return 0;
 }
-
