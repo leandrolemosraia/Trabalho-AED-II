@@ -7,10 +7,10 @@
 int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
-    const char *caminhoDocs = "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/DocPalavras";
     //Aqui coloque o destino que vai estar a pasta 'Palavra Chaves'
     carregarPasta(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/PalavrasChaves");
-    carregarPastaDocumentos(raiz, caminhoDocs);
+    //Aqui coloque o destino que vai estar a pasta 'DocPalavras'
+    carregarPastaDocumentos(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/DocPalavras");
     char prefixo[100];
     int escolha;
     printf("\n====================================\n");
