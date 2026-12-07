@@ -29,6 +29,11 @@ int main() {
     {
         printf("\n\n\n||DIGITE 1 PARA SAIR||\nDigite o prefixo para pesquisa: ");
         scanf("%99s", prefixo);
+        if(strcmp(prefixo, "1") == 0){
+            liberarTrie(raiz);
+            printf("\nSAINDO...\n");
+            return 0;
+            }
 
         for (int i = 0; prefixo[i]; i++) {
             prefixo[i] = tolower((unsigned char)prefixo[i]);
@@ -69,12 +74,7 @@ int main() {
         else
         {
             printf("Nenhum termo encontrado.\n");
-            if(strcmp(prefixo, "1") == 0){
-                liberarTrie(raiz);
 
-                printf("\nSAINDO...\n");
-                return 0;
-            }
         }
     }while(contadorMenu != 1);
 }

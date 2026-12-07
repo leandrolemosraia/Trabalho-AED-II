@@ -125,6 +125,17 @@ int contarNos(NoABB* raiz) {
 
     return 1 + contarNos(raiz->esq) + contarNos(raiz->dir);
 }
+/*
+void liberarNoABB(NoABB* raiz) {
+    if (raiz == NULL) {
+        return;
+    }
+
+    liberarArvore(raiz->esquerda);
+    liberarArvore(raiz->direita);
+
+    free(raiz);
+}*/
 
 
 

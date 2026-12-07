@@ -7,14 +7,13 @@ int palavrasInseridas = 0;
 
 NoTrie* criarNoTrie() {
     NoTrie *no = (NoTrie *)malloc(sizeof(NoTrie));
-    if (no == NULL) {
+    if (no == NULL)
         return NULL;
-    }
+
     no->ehFimDePalavra = 0;
     no->docs = NULL;
     for (int i = 0; i < 26; i++) {
         no->filhos[i] = NULL;
-
     }
     return no;
 }
@@ -23,10 +22,10 @@ void inserirPalavra(NoTrie* raiz, const char* palavra) {
     if (raiz == NULL || palavra == NULL) return;
     NoTrie *atual = raiz;
     for (size_t i = 0; palavra[i] != '\0'; i++) {
-        int indice = palavra[i] - 'a';
-        if (indice < 0 || indice >= 26) {
+        int indice = palavra[i] - 'a'; //97
+        if (indice < 0 || indice >= 26)  //No caso da palavra ser um caracter especial (ex:',ç-") ele ira pular e ignorar
             continue;
-        }
+
         if (atual->filhos[indice] == NULL) {
             atual->filhos[indice] = criarNoTrie();
         }
@@ -47,6 +46,7 @@ NoTrie* buscarPrefixo(NoTrie* raiz, const char* prefixo) {
     for (size_t i = 0; prefixo[i] != '\0'; i++) {
         int indice = prefixo[i] - 'a';
         if (indice < 0 || indice >= 26 || atual->filhos[indice] == NULL) {
+            printf("Digite sem caracter especial");
             return NULL;
         }
         atual = atual->filhos[indice];
@@ -72,7 +72,8 @@ void sugerirAutocomplete(NoTrie* noPrefixo, char* buffer, int nivel, int* contad
     if (noPrefixo->ehFimDePalavra) {
         buffer[nivel] = '\0';
         printf(">> %s\n", buffer);
-        if (contador != NULL) (*contador)++;
+        if (contador != NULL)
+            (*contador)++;
     }
 
     for (int i = 0; i < 26; i++) {
@@ -84,7 +85,7 @@ void sugerirAutocomplete(NoTrie* noPrefixo, char* buffer, int nivel, int* contad
 }
 
 void paraMinusculo(char *str) {
-    for (int i = 0; str[i]; i++) {
+    for (int i = 0; str[i] != '\0'; i++) {
         str[i] = tolower((unsigned char)str[i]);
     }
 }
@@ -142,7 +143,7 @@ void carregarPasta(NoTrie *raiz, const char *caminhoPasta) {
 void registrarPalavraNoDocumento(NoTrie* raiz, const char* palavra, const char* nomeDoc) {
     NoTrie* noPalavra = buscarPrefixo(raiz, palavra);
 
-    // S� insere na ABB se a palavra existir na Trie e for fim de palavra
+    // So insere na ABB se a palavra existir na Trie e for fim de palavra
     if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
         noPalavra->docs = inserirDocumento(noPalavra->docs, nomeDoc);
     }
@@ -166,6 +167,7 @@ void indexarArquivoDocumento(NoTrie *raiz, const char *caminhoArquivo, const cha
     }
     fclose(arquivo);
 }
+
 void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs) {
     DIR *dir = opendir(caminhoPastaDocs);
     if (dir == NULL) {
@@ -197,19 +199,20 @@ void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
     if (raizABB == NULL || *contador >= 10) {
         return;
     }
-    
+
     listarPrimeiros10Docs(raizABB->esq, contador);
-    
+
     if (*contador < 10) {
         // Assumindo que o campo na sua struct NoABB se chama 'nomeDoc'
-        printf("%d. Carro/Arquivo: %s\n", (*contador) + 1, raizABB->nomeDoc); 
+        printf("%d. Carro/Arquivo: %s\n", (*contador) + 1, raizABB->nomeDoc);
         (*contador)++;
     }
-    
+
     listarPrimeiros10Docs(raizABB->dir, contador);
 }
 
 // Função principal de pesquisa
+//Nao utilizado
 void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave) {
     char termo[100];
     strcpy(termo, palavraChave);
@@ -218,7 +221,7 @@ void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave) {
     NoTrie *resultado = buscarPrefixo(raiz, termo);
 
     if (resultado != NULL && resultado->ehFimDePalavra == 1 && resultado->docs != NULL) {
-        printf("\n=== Top 10 carros relacionados a '%s' ===\n", termo);
+        printf("\n=== Top 10 opnioes relacionados a '%s' ===\n", termo);
         int contador = 0;
         listarPrimeiros10Docs(resultado->docs, &contador);
     } else {
