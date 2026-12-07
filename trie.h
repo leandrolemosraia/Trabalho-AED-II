@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include <dirent.h> //biblioteca para ler a pasta toda dos documentos facilitado
-
+#include "abb.h"
 
 typedef struct NoTrie {
     struct NoTrie *filhos[26];
@@ -21,3 +21,5 @@ void paraMinusculo(char *str);
 void registrarPalavraNoDocumento(NoTrie* raiz, const char* palavra, const char* nomeDoc);
 void indexarArquivoDocumento(NoTrie *raiz, const char *caminhoArquivo, const char *nomeArquivo);
 void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs);
+void listarPrimeiros10Docs(NoABB *raizABB, int *contador);
+void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave);

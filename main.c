@@ -7,10 +7,10 @@
 int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
-    const char *caminhoDocs = "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/DocPalavras";
-    //Aqui coloque o destino que vai estar a pasta 'Palavra Chaves'
-    carregarPasta(raiz, "c:/users/1645091/Downloads/Trabalho-AED-II-main/Trabalho-AED-II-main/PalavrasChaves");
-    carregarPastaDocumentos(raiz, caminhoDocs);
+    
+const char *caminhoDocs = "./DocPalavras";
+carregarPasta(raiz, "./PalavrasChaves");
+carregarPastaDocumentos(raiz, caminhoDocs);
     char prefixo[100];
     int escolha;
     printf("\n====================================\n");
@@ -19,15 +19,21 @@ int main() {
 
 
 
-        printf("VOCE DESEJA PESQUISAR OPNIOES BOAS || RUINS || AMBAS?");
+        printf("VOCE DESEJA PESQUISAR OPNIOES BOAS(1) || RUINS(2) || AMBAS(3)?");
         scanf("%d", &escolha);
         //SOBRE ESSE PRINTF NA SEMANA 3 NOS TEM QUE COLOCAR 2 TIPOS DE PESQUISA DEPOIS DA UMA OLHADA, TO PENSANDO EM COLOCAR  1 2 OU 3 PARA ESSA INFORMACAO
         //AI SO VAI APARECER PALAVRAS CHAVES ESPECIFICAS PARA TAL OCASIAO(AINDA PENSAR SOBRE)SE SURGIR UMA IDEIA MELHOR SO BORA. (NA PASTA BACKUP TEM UM ARQUIVO INFORMATIVO PARA NOS AUXILIAR MOSTRANDO ONDE TA AS BOAS RUINS E MISTAS)
 
     do
     {
-        printf("\n\n\n||DIGITE 1 PARA SAIR||\nDigite o prefixo para pesquisa: ");
+         printf("\n\n||DIGITE 1 PARA SAIR||\nDigite o prefixo para pesquisa: ");
         scanf("%99s", prefixo);
+    
+        if (strcmp(prefixo, "1") == 0) {
+            liberarTrie(raiz);
+            printf("\nSAINDO...\n");
+            break;
+        }
 
         for (int i = 0; prefixo[i]; i++) {
             prefixo[i] = tolower((unsigned char)prefixo[i]);
@@ -45,8 +51,7 @@ int main() {
             scanf("%99s", palavraEscolhida);
 
             if (strcmp(palavraEscolhida, "0") != 0) {
-                for (int i = 0; palavraEscolhida[i]; i++) {
-                    palavraEscolhida[i] = tolower((unsigned char)palavraEscolhida[i]);
+                 buscarCarrosPorPalavraChave(raiz, palavraEscolhida);
                 }
 
                 NoTrie *noPalavra = buscarPrefixo(raiz, palavraEscolhida);
@@ -63,10 +68,9 @@ int main() {
                     }
                 printf("\n");
                 }
-            }
+            
         }
-        else
-        {
+        else{
             printf("Nenhum termo encontrado.\n");
             if(strcmp(prefixo, "1") == 0){
                 liberarTrie(raiz);
@@ -75,5 +79,8 @@ int main() {
                 return 0;
             }
         }
-    }while(contadorMenu != 1);
+    } while(contadorMenu != 1);
+
+    return 0;
 }
+

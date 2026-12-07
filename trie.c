@@ -198,15 +198,15 @@ void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
         return;
     }
     
-    listarPrimeiros10Docs(raizABB->esquerda, contador);
+    listarPrimeiros10Docs(raizABB->esq, contador);
     
     if (*contador < 10) {
         // Assumindo que o campo na sua struct NoABB se chama 'nomeDoc'
-        printf("%d. Carro/Arquivo: %s\n", (*contador) + 1, raizABB->nomeDoc); 
+        printf("%d. Carro/Arquivo: %s (Frequência: %d)\n", (*contador) + 1, raizABB->nomeDoc, raizABB->frequencia); 
         (*contador)++;
     }
     
-    listarPrimeiros10Docs(raizABB->direita, contador);
+    listarPrimeiros10Docs(raizABB->dir, contador);
 }
 
 // Função principal de pesquisa
