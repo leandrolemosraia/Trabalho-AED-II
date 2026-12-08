@@ -16,7 +16,7 @@ typedef struct NoTrie {
 NoTrie* criarNoTrie();
 void inserirPalavra(NoTrie* raiz, const char* palavra);
 NoTrie* buscarPrefixo(NoTrie* raiz, const char* prefixo);
-void liberarTrie(NoTrie *no);
+void liberarMemoria(NoTrie *no);
 void sugerirAutocomplete(NoTrie* noPrefixo, char* buffer, int nivel, int* contador);
 void carregarPasta(NoTrie *raiz, const char *caminhoPasta);
 void processarArquivo(NoTrie *raiz, const char *caminhoArquivo);
@@ -26,5 +26,7 @@ void indexarArquivoDocumento(NoTrie *raiz, const char *caminhoArquivo, const cha
 void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs);
 void listarPrimeiros10Docs(NoABB *raizABB, int *contador);
 void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave);
+void raiox(NoTrie* raiz, const char* palavra);
+
 
 #endif

@@ -140,8 +140,6 @@ void estatisticas (NoABB* raiz)
 {
     if(raiz == NULL)
         return;
-
-    printf("Liberando ABB -> nos: %d | altura: %d\n", contarNos(raiz), alturaABB(raiz));
     liberarNoABB(raiz);
 }
 

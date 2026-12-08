@@ -3,6 +3,7 @@
 #include <ctype.h>
 #include "trie.h"
 #include "abb.h"
+#include "busca.h"
 
 int main() {
     NoTrie *raiz = criarNoTrie();
@@ -26,17 +27,31 @@ carregarPastaDocumentos(raiz, caminhoDocs);
 
     do
     {
-        printf("\n\n\n||DIGITE 1 PARA SAIR||\nDigite o prefixo para pesquisa: ");
+        printf("\n\n\n||DIGITE SAIR PARA SAIR || 'raiox' PARA DIAGNOSTICO||\nDigite o prefixo para pesquisa: ");
         scanf("%99s", prefixo);
-        if(strcmp(prefixo, "1") == 0){
-            liberarTrie(raiz);
-            printf("\nSAINDO...\n");
-            return 0;
-            }
 
-        for (int i = 0; prefixo[i]; i++) {
+        for (int i = 0; prefixo[i] != '\0'; i++) {
             prefixo[i] = tolower((unsigned char)prefixo[i]);
         }
+
+        if (strcmp(prefixo, "sair") == 0) {
+            liberarMemoria(raiz);
+            printf("\nSAINDO...\n");
+            return 0;
+        }
+
+        /* ===== NOVO: comando raiox ===== */
+        if (strcmp(prefixo, "raiox") == 0) {
+            char palavraRaiox[100];
+            printf("Palavra para o raio-x: ");
+            scanf("%99s", palavraRaiox);
+            for (int i = 0; palavraRaiox[i]; i++) {
+                palavraRaiox[i] = tolower((unsigned char)palavraRaiox[i]);
+            }
+            raiox(raiz, palavraRaiox);
+            continue;   /* volta ao inicio do laco */
+        }
+        /* =============================== */
 
         NoTrie *no = buscarPrefixo(raiz, prefixo);
         if (no != NULL) {
@@ -49,7 +64,7 @@ carregarPastaDocumentos(raiz, caminhoDocs);
             printf("\nDigite a palavra da lista acima (ou 0 para voltar): ");
             scanf("%99s", palavraEscolhida);
 
-                if (strcmp(palavraEscolhida, "0") != 0) {
+            if (strcmp(palavraEscolhida, "0") != 0) {
                 buscarCarrosPorPalavraChave(raiz, palavraEscolhida);
 
                 NoTrie *noPalavra = buscarPrefixo(raiz, palavraEscolhida);
@@ -66,14 +81,9 @@ carregarPastaDocumentos(raiz, caminhoDocs);
                     printf("\n");
                 }
             }
-        } // <--- Deixe APENAS esta chave fechando o 'if (no != NULL)'
+        }
         else {
             printf("Nenhum termo encontrado.\n");
-            if (strcmp(prefixo, "1") == 0) {
-                liberarTrie(raiz);
-                printf("\nSAINDO...\n");
-                return 0;
-            }
         }
     } while (contadorMenu != 1);
 

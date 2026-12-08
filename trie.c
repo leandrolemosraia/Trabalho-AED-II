@@ -33,7 +33,6 @@ void inserirPalavra(NoTrie* raiz, const char* palavra) {
     }
     if (atual != raiz) {
         palavrasInseridas++;
-        printf("\rTOTAL DE PALAVRAS CHAVES INSERIDAS: %d", palavrasInseridas);
         atual->ehFimDePalavra = 1;
     }
 }
@@ -53,16 +52,16 @@ NoTrie* buscarPrefixo(NoTrie* raiz, const char* prefixo) {
     return atual;
 }
 
-void liberarTrie(NoTrie *no) {
+void liberarMemoria(NoTrie *no) {
     if (no == NULL) {
         return;
     }
     for (int i = 0; i < 26; i++) {
-        liberarTrie(no->filhos[i]);
+        liberarMemoria(no->filhos[i]);
     }
     if (no->docs != NULL)
     {
-        estatisticas (no->docs);
+        liberarNoABB(no->docs);
         no->docs = NULL;
     }
     free(no);
@@ -216,7 +215,6 @@ void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
 }
 
 // Função principal de pesquisa
-//Nao utilizado
 void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave) {
     char termo[100];
     strcpy(termo, palavraChave);
@@ -231,4 +229,16 @@ void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave) {
     } else {
         printf("\nNenhum carro encontrado para a palavra-chave '%s'.\n", termo);
     }
+}
+
+void raiox(NoTrie* raiz, const char* palavra) {
+    NoTrie* no = buscarPrefixo(raiz, palavra);
+
+    if (no == NULL || no->ehFimDePalavra != 1) {
+        printf("Palavra '%s' nao encontrada.\n", palavra);
+        return;
+    }
+
+    printf("Palavra: %s | documentos (N): %d | altura da ABB: %d\n", palavra, contarNos(no->docs), alturaABB(no->docs));
+    printf("\nTOTAL DE PALAVRAS CHAVES INSERIDAS: %d", palavrasInseridas);
 }
