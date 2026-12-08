@@ -125,17 +125,24 @@ int contarNos(NoABB* raiz) {
 
     return 1 + contarNos(raiz->esq) + contarNos(raiz->dir);
 }
-/*
+
 void liberarNoABB(NoABB* raiz) {
-    if (raiz == NULL) {
+    if (raiz == NULL)
         return;
-    }
 
-    liberarArvore(raiz->esquerda);
-    liberarArvore(raiz->direita);
 
+    liberarNoABB(raiz->esq);
+    liberarNoABB(raiz->dir);
     free(raiz);
-}*/
+}
 
+void estatisticas (NoABB* raiz)
+{
+    if(raiz == NULL)
+        return;
+
+    printf("Liberando ABB -> nos: %d | altura: %d\n", contarNos(raiz), alturaABB(raiz));
+    liberarNoABB(raiz);
+}
 
 

@@ -2,6 +2,10 @@
 #include<stdlib.h>
 #include <dirent.h>
 
+#ifndef ABB_H
+#define ABB_H
+
+
 typedef struct NoABB {
     char nomeDoc[100];
     int frequencia;
@@ -17,3 +21,6 @@ int alturaABB(NoABB* raiz);
 int contarNos(NoABB* raiz);
 void imprimirABB(NoABB* raiz, const char* caminhoPasta, const char* palavra, int* contador);
 void liberarNoABB(NoABB* raiz);
+void estatisticas (NoABB* raiz);
+
+#endif

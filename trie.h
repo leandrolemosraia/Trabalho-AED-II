@@ -3,6 +3,9 @@
 #include <dirent.h> //biblioteca para ler a pasta toda dos documentos facilitado
 #include "abb.h"
 
+#ifndef TRIE_H
+#define TRIE_H
+
 typedef struct NoTrie {
     struct NoTrie *filhos[26];
     int ehFimDePalavra;
@@ -23,3 +26,5 @@ void indexarArquivoDocumento(NoTrie *raiz, const char *caminhoArquivo, const cha
 void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs);
 void listarPrimeiros10Docs(NoABB *raizABB, int *contador);
 void buscarCarrosPorPalavraChave(NoTrie *raiz, const char *palavraChave);
+
+#endif

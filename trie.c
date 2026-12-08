@@ -60,6 +60,11 @@ void liberarTrie(NoTrie *no) {
     for (int i = 0; i < 26; i++) {
         liberarTrie(no->filhos[i]);
     }
+    if (no->docs != NULL)
+    {
+        estatisticas (no->docs);
+        no->docs = NULL;
+    }
     free(no);
 }
 
@@ -198,15 +203,15 @@ void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
     if (raizABB == NULL || *contador >= 10) {
         return;
     }
-    
+
     listarPrimeiros10Docs(raizABB->esq, contador);
-    
+
     if (*contador < 10) {
         // Assumindo que o campo na sua struct NoABB se chama 'nomeDoc'
-        printf("%d. Carro/Arquivo: %s (Frequência: %d)\n", (*contador) + 1, raizABB->nomeDoc, raizABB->frequencia); 
+        printf("%d. Carro/Arquivo: %s (Frequencia: %d)\n", (*contador) + 1, raizABB->nomeDoc, raizABB->frequencia);
         (*contador)++;
     }
-    
+
     listarPrimeiros10Docs(raizABB->dir, contador);
 }
 

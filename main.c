@@ -7,7 +7,7 @@
 int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
-    
+
 const char *caminhoDocs = "./DocPalavras";
 carregarPasta(raiz, "./PalavrasChaves");
 carregarPastaDocumentos(raiz, caminhoDocs);
