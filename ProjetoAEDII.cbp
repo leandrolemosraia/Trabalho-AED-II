@@ -243,6 +243,10 @@
 		<Unit filename="backup/carros_csv.zip" />
 		<Unit filename="backup/resumo_palavras_chave.csv" />
 		<Unit filename="bin/Debug/ProjetoAEDII.exe" />
+		<Unit filename="busca.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="busca.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -250,6 +254,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="trie.h" />
-		<Extensions />
+		<Extensions>
+			<code_completion />
+			<envvars />
+			<debugger />
+		</Extensions>
 	</Project>
 </CodeBlocks_project_file>

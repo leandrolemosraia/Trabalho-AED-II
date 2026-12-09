@@ -5,34 +5,27 @@
 #include "abb.h"
 #include "busca.h"
 
+
+
+
 int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
 
-const char *caminhoDocs = "./DocPalavras";
-carregarPasta(raiz, "./PalavrasChaves");
-carregarPastaDocumentos(raiz, caminhoDocs);
+    const char *caminhoDocs = "./DocPalavras";
+    carregarPasta(raiz, "./PalavrasChaves");
+    carregarPastaDocumentos(raiz, caminhoDocs);
     char prefixo[100];
-    int escolha;
     printf("\n====================================\n");
     printf("\n||       Opnioes de Carros        ||\n");
     printf("\n====================================\n");
 
-
-
-        printf("VOCE DESEJA PESQUISAR OPNIOES BOAS(1) || RUINS(2) || AMBAS(3)?");
-        scanf("%d", &escolha);
-        //SOBRE ESSE PRINTF NA SEMANA 3 NOS TEM QUE COLOCAR 2 TIPOS DE PESQUISA DEPOIS DA UMA OLHADA, TO PENSANDO EM COLOCAR  1 2 OU 3 PARA ESSA INFORMACAO
-        //AI SO VAI APARECER PALAVRAS CHAVES ESPECIFICAS PARA TAL OCASIAO(AINDA PENSAR SOBRE)SE SURGIR UMA IDEIA MELHOR SO BORA. (NA PASTA BACKUP TEM UM ARQUIVO INFORMATIVO PARA NOS AUXILIAR MOSTRANDO ONDE TA AS BOAS RUINS E MISTAS)
-
     do
     {
-        printf("\n\n\n||DIGITE SAIR PARA SAIR || 'raiox' PARA DIAGNOSTICO||\nDigite o prefixo para pesquisa: ");
-        scanf("%99s", prefixo);
+        printf("\n\n\n||  DIGITE 'SAIR' ||\n|| 'RaioX' PARA DIAGNOSTICO||\n||  'Combinar' PARA COMBINAR||\n '\nDigite o prefixo para pesquisa: ");
+        scanf("%s", prefixo);
 
-        for (int i = 0; prefixo[i] != '\0'; i++) {
-            prefixo[i] = tolower((unsigned char)prefixo[i]);
-        }
+        paraMinusculo(prefixo);
 
         if (strcmp(prefixo, "sair") == 0) {
             liberarMemoria(raiz);
@@ -40,18 +33,35 @@ carregarPastaDocumentos(raiz, caminhoDocs);
             return 0;
         }
 
-        /* ===== NOVO: comando raiox ===== */
         if (strcmp(prefixo, "raiox") == 0) {
             char palavraRaiox[100];
             printf("Palavra para o raio-x: ");
-            scanf("%99s", palavraRaiox);
+            scanf("%s", palavraRaiox);
             for (int i = 0; palavraRaiox[i]; i++) {
                 palavraRaiox[i] = tolower((unsigned char)palavraRaiox[i]);
             }
             raiox(raiz, palavraRaiox);
             continue;   /* volta ao inicio do laco */
         }
-        /* =============================== */
+        if (strcmp(prefixo, "combinar") == 0) {
+            char p1[100], p2[100];
+            printf("Digite a primeira: ");
+            scanf(" %s", p1);
+            printf("Digite a segunda: ");
+            scanf(" %s", p2);
+            paraMinusculo(p1);
+            paraMinusculo(p2);
+
+            NoTrie *n1 = buscarPrefixo(raiz, p1);
+            NoTrie *n2 = buscarPrefixo(raiz, p2);
+
+            if (n1 == NULL || !n1->ehFimDePalavra || n2 == NULL || !n2->ehFimDePalavra)
+                printf("Uma das palavras nao foi encontrada.\n");
+            else
+                buscarAND(n1->docs, n2->docs);
+
+            continue;
+        }
 
         NoTrie *no = buscarPrefixo(raiz, prefixo);
         if (no != NULL) {
@@ -60,20 +70,21 @@ carregarPastaDocumentos(raiz, caminhoDocs);
             int contador = 0;
             sugerirAutocomplete(no, buffer, strlen(prefixo), &contador);
 
-            char palavraEscolhida[100];
-            printf("\nDigite a palavra da lista acima (ou 0 para voltar): ");
-            scanf("%99s", palavraEscolhida);
+            printf("\nDigite a palavra da lista acima (ou voltar): ");
+            scanf("%s", prefixo);
 
-            if (strcmp(palavraEscolhida, "0") != 0) {
-                buscarCarrosPorPalavraChave(raiz, palavraEscolhida);
+            paraMinusculo(prefixo);
 
-                NoTrie *noPalavra = buscarPrefixo(raiz, palavraEscolhida);
+            if (strcmp(prefixo, "voltar") != 0) {
+                buscarCarrosPorPalavraChave(raiz, prefixo);
+
+                NoTrie *noPalavra = buscarPrefixo(raiz, prefixo);
 
                 if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
                     printf("\n=== Documentos encontrados (%d) ===\n", contarNos(noPalavra->docs));
 
                     int contadorFrases = 0;
-                    imprimirABB(noPalavra->docs, caminhoDocs, palavraEscolhida, &contadorFrases);
+                    imprimirABB(noPalavra->docs, caminhoDocs, prefixo, &contadorFrases);
 
                     if (contadorFrases == 0) {
                         printf("Nenhuma frase exibida (verifique se a palavra esta na ABB).\n");

@@ -1,5 +1,6 @@
 #include "abb.h"
 #include "trie.h"
+#include "busca.h"
 #include <string.h>
 #include <ctype.h>
 
