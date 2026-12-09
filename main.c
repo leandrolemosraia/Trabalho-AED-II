@@ -6,8 +6,6 @@
 #include "busca.h"
 
 
-
-
 int main() {
     NoTrie *raiz = criarNoTrie();
     int contadorMenu = 0;
@@ -22,7 +20,7 @@ int main() {
 
     do
     {
-        printf("\n\n\n||  DIGITE 'SAIR' ||\n|| 'RaioX' PARA DIAGNOSTICO||\n||  'Combinar' PARA COMBINAR||\n '\nDigite o prefixo para pesquisa: ");
+        printf("\n\n\n||  DIGITE 'SAIR' ||\n|| 'RaioX' PARA DIAGNOSTICO||\n||  'Combinar' PARA COMBINAR||\n|| 'Bench' PARA BENCHMARK|| '\nDigite o prefixo para pesquisa: ");
         scanf("%s", prefixo);
 
         paraMinusculo(prefixo);
@@ -41,7 +39,7 @@ int main() {
                 palavraRaiox[i] = tolower((unsigned char)palavraRaiox[i]);
             }
             raiox(raiz, palavraRaiox);
-            continue;   /* volta ao inicio do laco */
+            continue;
         }
         if (strcmp(prefixo, "combinar") == 0) {
             char p1[100], p2[100];
@@ -60,6 +58,15 @@ int main() {
             else
                 buscarAND(n1->docs, n2->docs);
 
+            continue;
+        }
+
+        if (strcmp(prefixo, "bench") == 0) {
+            char p1[100], p2[100];
+            scanf("%s %s", p1, p2);
+            paraMinusculo(p1);
+            paraMinusculo(p2);
+            benchmarkBuscaLinear(p1, p2);
             continue;
         }
 

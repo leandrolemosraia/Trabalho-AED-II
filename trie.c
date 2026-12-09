@@ -1,5 +1,6 @@
 #include "trie.h"
 #include "abb.h"
+#include "busca.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -22,8 +23,8 @@ void inserirPalavra(NoTrie* raiz, const char* palavra) {
     if (raiz == NULL || palavra == NULL) return;
     NoTrie *atual = raiz;
     for (size_t i = 0; palavra[i] != '\0'; i++) {
-        int indice = palavra[i] - 'a'; //97
-        if (indice < 0 || indice >= 26)  //No caso da palavra ser um caracter especial (ex:',ç-") ele ira pular e ignorar
+        int indice = palavra[i] - 'a';
+        if (indice < 0 || indice >= 26)
             continue;
 
         if (atual->filhos[indice] == NULL) {
@@ -146,7 +147,6 @@ void carregarPasta(NoTrie *raiz, const char *caminhoPasta) {
 void registrarPalavraNoDocumento(NoTrie* raiz, const char* palavra, const char* nomeDoc) {
     NoTrie* noPalavra = buscarPrefixo(raiz, palavra);
 
-    // So insere na ABB se a palavra existir na Trie e for fim de palavra
     if (noPalavra != NULL && noPalavra->ehFimDePalavra == 1) {
         noPalavra->docs = inserirDocumento(noPalavra->docs, nomeDoc);
     }
@@ -189,15 +189,14 @@ void carregarPastaDocumentos(NoTrie *raiz, const char *caminhoPastaDocs) {
         if (strstr(entrada->d_name, ".csv") != NULL || strstr(entrada->d_name, ".txt") != NULL) {
             snprintf(caminhoCompleto, sizeof(caminhoCompleto), "%s/%s", caminhoPastaDocs, entrada->d_name);
 
-            // Passa entrada->d_name (o nome do arquivo) direto para a ABB
             indexarArquivoDocumento(raiz, caminhoCompleto, entrada->d_name);
+            carregarDocBruto(caminhoCompleto);
         }
     }
 
     closedir(dir);
 }
 
-// Função auxiliar para percorrer a ABB (em ordem) e imprimir até 10 carros
 void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
     if (raizABB == NULL || *contador >= 10) {
         return;
@@ -206,7 +205,7 @@ void listarPrimeiros10Docs(NoABB *raizABB, int *contador) {
     listarPrimeiros10Docs(raizABB->esq, contador);
 
     if (*contador < 10) {
-        // Assumindo que o campo na sua struct NoABB se chama 'nomeDoc'
+
         printf("%d. Carro/Arquivo: %s (Frequencia: %d)\n", (*contador) + 1, raizABB->nomeDoc, raizABB->frequencia);
         (*contador)++;
     }

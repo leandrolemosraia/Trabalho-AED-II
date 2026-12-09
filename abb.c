@@ -44,19 +44,17 @@ if (raiz == NULL)
 
     int cmp = strcmp(nomeDoc, raiz->nomeDoc);
 
-    // Encontrou o documento exato
     if (cmp == 0)
      {
         return raiz;
     }
 
-    // Se vier antes em ordem alfabética, busca na esquerda
     if (cmp < 0)
     {
         return buscarDocumento(raiz->esq, nomeDoc);
     }
 
-    // Se vier depois, busca na direita
+
     return buscarDocumento(raiz->dir, nomeDoc);
 }
 
@@ -88,7 +86,6 @@ void exibirFrasesDoArquivo(const char* caminhoPasta, const char* nomeDoc, const 
     fclose(arquivo);
 }
 
-// Percorre a ABB e chama a leitura das frases até atingir 10 resultados
 void imprimirABB(NoABB* raiz, const char* caminhoPasta, const char* palavra, int* contador) {
     if (raiz == NULL || *contador >= 10) {
         return;
