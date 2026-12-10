@@ -63,7 +63,10 @@ int main() {
 
         if (strcmp(prefixo, "bench") == 0) {
             char p1[100], p2[100];
-            scanf("%s %s", p1, p2);
+            printf("Digite a primeira: ");
+            scanf(" %s", p1);
+            printf("Digite a segunda: ");
+            scanf(" %s", p2);
             paraMinusculo(p1);
             paraMinusculo(p2);
             benchmarkBuscaLinear(p1, p2);
